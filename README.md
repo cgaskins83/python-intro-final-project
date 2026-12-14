@@ -55,5 +55,3 @@ A menu appears with three choices.
 - Open Library matches the words you type. Searching for an author's last name can return books by several authors, and a title search returns every title containing your words. Typing a full name or full title gives more focused results.
 - Each book shows only its first listed author.
 - Books with no publish year are shown as "Unknown" and listed at the end.
-- **Filter by region** — enter a region name to see all matching records
-- **Look up by name** — enter a name to see details for one specific record
