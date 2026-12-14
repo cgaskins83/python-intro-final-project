@@ -20,9 +20,20 @@ def fetch_data(author):
 
 
 def process_data(data):
-    """Extract and transform the fields you need. Returns a list of dictionaries."""
-    pass
+    """Pulls the list of only the books we want."""
+    books = data.get("docs", [])
+    results = []
 
+    for book in books:
+        authors = book.get("author_name") or []
+        results.append({
+            "title": book.get("title", "Unknown title"),
+            "author": authors[0] if authors else "Unknown author", 
+            "year": book.get("first_publish_year"), 
+            "editions": book.get("edition_count", 0), 
+        })
+
+    return results    
 
 def display_results(results):
     """Print results to the terminal in a readable format."""
@@ -30,16 +41,19 @@ def display_results(results):
 
 
 def main():
-    data = fetch_data("zddd")
+    # TEMPORARY test version. We'll replace this in Step 4.
+    data = fetch_data("dickey")
     if not data:
         return
 
-    print(type(data))
-    print(data.keys())
-    books = data.get("docs", [])
-    print(len(books))
-    if books:
-        print(books[0])
+    books = process_data(data)
+    if not books:
+        print("No books found.")
+        return
+
+    print(f"Fetched {len(books)} books.")
+    for book in books[:3]:
+        print(book)
 
 if __name__ == "__main__":
     main()
