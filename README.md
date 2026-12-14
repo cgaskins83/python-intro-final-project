@@ -2,7 +2,6 @@
 # Open Library Book Finder
 
 A command-line tool that searches the Open Library by author or by book title and shows the matching books sorted from oldest to newest.
-A command-line tool that searches the Open Library by author or by book title and shows the matching books sorted from oldest to newest.
 
 ## API
 
