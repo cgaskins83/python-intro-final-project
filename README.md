@@ -66,7 +66,7 @@ The CSV includes four fields: title, author, first publish year, and edition cou
 
 ## Video Demo
 
-[Watch the demo](PASTE-YOUR-VIDEO-LINK-HERE)
+[Watch the demo] (https://youtu.be/JkGMFFOd0cI)
 
 ## Notes
 
