@@ -1,22 +1,28 @@
-# [Project Title]
+# Open Library Book Finder
 
-A brief one- or two-sentence description of what this program does.
+A command-line tool that searches the Open Library by author or by book title and shows the matching books sorted from oldest to newest.
 
 ## API
 
-This project uses the [API Name](https://api-url-here.com) API.
+This project uses the [Open Library Search API](https://openlibrary.org/developers/api):
+
+```
+https://openlibrary.org/search.json
+```
+
+The program sends either an `author` or a `title` query parameter, along with `fields` (to return only title, author, first publish year, and edition count) and `limit=50`. The API is free and does not need an API key.
 
 ## Installation
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/your-username/python-intro-final-project.git
+   git clone https://github.com/YOUR-USERNAME/python-intro-final-project.git
    cd python-intro-final-project
    ```
 
 2. Create and activate a virtual environment:
    ```bash
-   python -m venv .venv
+   python3 -m venv .venv
    source .venv/bin/activate      # macOS/Linux
    # .venv\Scripts\activate       # Windows
    ```
@@ -28,15 +34,24 @@ This project uses the [API Name](https://api-url-here.com) API.
 
 ## Usage
 
+Run the program:
+
 ```bash
-python main.py
+python3 main.py
 ```
 
-Describe what happens when the program runs — what prompt(s) appear and what the user can do.
+A menu appears with three choices.
 
 ## CLI Interactions
 
-Describe each interaction your CLI supports. For example:
+- **1. Search by author**: type an author's name to see up to 50 of their books, sorted from oldest to newest. Each book shows its title, first author, first publish year, and number of editions.
+- **2. Search by title**: type a book title, or words from a title, to see matching books from any author, sorted from oldest to newest.
+- **3. Quit**: exits the program.
 
-- **Filter by region** — enter a region name to see all matching records
-- **Look up by name** — enter a name to see details for one specific record
+
+
+## Notes
+
+- Open Library matches the words you type. Searching for an author's last name can return books by several authors, and a title search returns every title containing your words. Typing a full name or full title gives more focused results.
+- Each book shows only its first listed author.
+- Books with no publish year are shown as "Unknown" and listed at the end.
