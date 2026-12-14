@@ -35,25 +35,52 @@ def process_data(data):
 
     return results    
 
-def display_results(results):
+def sort_by_year(books):
+    """Return books sorted by year"""
+    with_year = [book for book in books if book["year"] is not None]
+    without_year = [book for book in books if book["year"] is None]
+
+    sorted_books = sorted(with_year, key=lambda book: book["year"])
+    for book in without_year:
+        sorted_books.append(book)
+    return sorted_books    
+
+def display_results(books):
     """Print results to the terminal in a readable format."""
-    pass
-
-
-def main():
-    # TEMPORARY test version. We'll replace this in Step 4.
-    data = fetch_data("dickey")
-    if not data:
-        return
-
-    books = process_data(data)
     if not books:
         print("No books found.")
         return
 
-    print(f"Fetched {len(books)} books.")
-    for book in books[:3]:
-        print(book)
+    print(f"\n{len(books)} book(s) found: ")
+    print("-" * 40)
+
+    for book in books:
+        year = book["year"]
+        if year is None:
+            year = "Unknown"
+
+        print(book["title"])
+        print(f"  Author:   {book['author']}")
+        print(f"  Year:     {year}")
+        print(f"  Editions: {book['editions']:,}")
+        print("-" * 40)
+
+def main():
+    """Ask for an author, then show their books sorted"""
+    print("Welcome to the Open Library Book Finder!")
+    author = input("Enter an author's full name: ").strip()
+
+    if not author:
+        print("Please enter an author's name. ")
+        return
+    
+    data = fetch_data(author)
+    if not data:
+        return
+
+    books = process_data(data)
+    display_results(sort_by_year(books))
+
 
 if __name__ == "__main__":
     main()
