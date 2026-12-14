@@ -1,12 +1,17 @@
 import requests
 
-API_URL = "https://your-api-url-here.com"  # Replace with your chosen API endpoint
+API_URL = "https://openlibrary.org/search.json"  
 
 
-def fetch_data():
-    """Fetch data from the API. Returns the raw JSON response, or an empty list on failure."""
+def fetch_data(author):
+    """Search Open Library for books by an author.  Returns the raw JSON response, or an empty list on failure."""
+    params = {
+        "author": author, 
+        "fields": "title, author_name, first_publish_year,edition_count",
+        "limit": 50,
+    }
     try:
-        response = requests.get(API_URL)
+        response = requests.get(API_URL, params=params)
         response.raise_for_status()
         return response.json()
     except requests.exceptions.RequestException as e:
@@ -25,13 +30,16 @@ def display_results(results):
 
 
 def main():
-    data = fetch_data()
+    data = fetch_data("zddd")
     if not data:
         return
 
-    records = process_data(data)
-    display_results(records)
-
+    print(type(data))
+    print(data.keys())
+    books = data.get("docs", [])
+    print(len(books))
+    if books:
+        print(books[0])
 
 if __name__ == "__main__":
     main()
