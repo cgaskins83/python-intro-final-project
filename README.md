@@ -1,5 +1,4 @@
 # Open Library Book Finder
-# Open Library Book Finder
 
 A command-line tool that searches the Open Library by author or by book title and shows the matching books sorted from oldest to newest.
 
@@ -8,13 +7,7 @@ A command-line tool that searches the Open Library by author or by book title an
 This project uses the [Open Library Search API](https://openlibrary.org/developers/api):
 
 ```
-https://openlibrary.org/search.json
-```
 
-The program sends either an `author` or a `title` query parameter, along with `fields` (to return only title, author, first publish year, and edition count) and `limit=50`. The API is free and does not need an API key.
-This project uses the [Open Library Search API](https://openlibrary.org/developers/api):
-
-```
 https://openlibrary.org/search.json
 ```
 
@@ -25,13 +18,11 @@ The program sends either an `author` or a `title` query parameter, along with `f
 1. Clone this repository:
    ```bash
    git clone https://github.com/YOUR-USERNAME/python-intro-final-project.git
-   git clone https://github.com/YOUR-USERNAME/python-intro-final-project.git
    cd python-intro-final-project
    ```
 
 2. Create and activate a virtual environment:
    ```bash
-   python3 -m venv .venv
    python3 -m venv .venv
    source .venv/bin/activate      # macOS/Linux
    # .venv\Scripts\activate       # Windows
@@ -46,11 +37,9 @@ The program sends either an `author` or a `title` query parameter, along with `f
 
 Run the program:
 
-Run the program:
-
 ```bash
 python3 main.py
-python3 main.py
+
 ```
 
 A menu appears with four choices.
