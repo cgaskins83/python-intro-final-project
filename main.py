@@ -70,7 +70,7 @@ def clean_data(books):
     for book in valid_books:
         title = book["title"].strip()
 
-        author = book.get("author") or ("").strip()
+        author = (book.get("author") or "").strip()
         if not author:
             author = "Unknown author"
 
@@ -99,7 +99,7 @@ def clean_data(books):
 def make_filename(search_text):
     """Building a csv file name with today's date"""
     today = datetime.now().strftime("%Y-%m-%d")
-    name = search_text.strip().lower().replace("", "_").replace("/", "-")
+    name = search_text.strip().lower().replace(" ", "_").replace("/", "-")
     return f"{name}_{today}.csv"
 
 def export_to_csv(records, filename):
