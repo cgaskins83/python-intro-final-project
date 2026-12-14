@@ -137,42 +137,67 @@ def display_results(books):
         print(f"  Editions: {book['editions']:,}")
         print("-" * 40)
 
-def run_search(search_type):
+def ask_for_search(search_type):
+    """Ask user what to search for"""
     search_text = input(f"Enter the {search_type} to search for: ").strip()
     if not search_text:
-        print("Please type something to search for.")
-        return
+        print("Please type something to search for.") 
+    return search_text       
 
+def run_search(search_type, search_text):
+    """Search and show results"""
     data = fetch_data(search_type, search_text)
     if not data: 
-        return
+        return []
 
     books = sort_by_year(process_data(data))
     display_results(books)
+    return books
 
 def show_menu():
+    """Print choices list"""
     print("\nWhat would you like to do?")
     print(" 1. Search for an author")
     print(" 2. Search by title")
-    print(" 3. Quit")
+    print(" 3. Export last search to CSV")
+    print(" 4. Quit")
 
 def main():
+    """Runs book finder until user quits"""
     print("Welcome to the Open Library Book Finder!")
-    books = []
+    last_books = []
+    last_search = ""
 
     while True: 
         show_menu()
-        choice = input("Choose 1-3: ").strip()
+        choice = input("Choose 1-4: ").strip()
 
         if choice == "1":
-            run_search("author")
+            search_text = ask_for_search("author")
+            if search_text:
+                last_books = run_search("author", search_text)
+                last_search = search_text
+
         elif choice == "2":
-            run_search("title")
+            search_text = ask_for_search("title")
+            if search_text:
+                last_books = run_search("title", search_text)
+
         elif choice == "3":
+            if not last_books:
+                print("There are no search results to export yet. Start with option 1 or 2")
+                continue
+            cleaned = clean_data(last_books)
+            print(f"Cleaned {len(last_books)} records down to {len(cleaned)}.")
+            export_to_csv(cleaned, make_filename(last_search))
+
+
+        elif choice == "4":
             print("Goodbye!")
             break
+        
         else: 
-            print(f"'{choice}' is not an option. Please choose 1-3. ")
+            print(f"'{choice}' is not an option. Please choose 1-4. ")
  
 
 
