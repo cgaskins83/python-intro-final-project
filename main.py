@@ -1,5 +1,6 @@
 import requests
 from datetime import datetime
+import csv
 
 API_URL = "https://openlibrary.org/search.json"  
 
@@ -94,6 +95,27 @@ def clean_data(books):
         })        
 
     return cleaned
+
+def make_filename(search_text):
+    """Building a csv file name with today's date"""
+    today = datetime.now().strftime("%Y-%m-%d")
+    name = search_text.strip().lower().replace("", "_").replace("/", "-")
+    return f"{name}_{today}.csv"
+
+def export_to_csv(records, filename):
+    """Create csv from list"""
+    if not records:
+        print("No records to export.")
+        return
+
+    fieldnames = list(records[0].keys())
+
+    with open(filename, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(records)
+
+    print(f"Exported {len(records)} records to {filename}.")
 
 def display_results(books):
     """Print results to the terminal in a readable format."""
