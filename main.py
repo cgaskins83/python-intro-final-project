@@ -1,4 +1,5 @@
 import requests
+from datetime import datetime
 
 API_URL = "https://openlibrary.org/search.json"  
 
@@ -46,6 +47,53 @@ def sort_by_year(books):
     for book in without_year:
         sorted_books.append(book)
     return sorted_books
+
+def to_int(value):
+    try:
+        return int(value)
+    except (ValueError, TypeError):
+        return None
+
+def is_valid(book):
+    title = book.get("title") or ""
+    title = title.strip()
+    return title != "" and title != "Unknown title"
+
+def clean_data(books):
+    current_year = int(datetime.now().strftime("%Y"))
+    valid_books = [book for book in books if is_valid(book)]
+
+    cleaned = []
+    seen = set()
+
+    for book in valid_books:
+        title = book["title"].strip()
+
+        author = book.get("author") or ("").strip()
+        if not author:
+            author = "Unknown author"
+
+        key = f"{title.lower()} | {author.lower()}"
+        if key in seen: 
+            continue
+        seen.add(key)
+
+        year = to_int(book.get("year"))
+        if year is not None and year > current_year:
+            year = None
+
+        editions = to_int(book.get("editions"))
+        if editions is None or editions < 0:
+            editions = 0
+
+        cleaned.append({
+            "title": title, 
+            "author": author,
+            "year": year, 
+            "editions": editions,
+        })        
+
+    return cleaned
 
 def display_results(books):
     """Print results to the terminal in a readable format."""
